@@ -1,5 +1,6 @@
 import json
 import random
+from highscore_66 import saglaba, paradi_top
 
 def ielade_jautajumus(fails="66_jautajumi.json"):
     return json.load(open(fails, encoding="utf-8"))
@@ -21,3 +22,5 @@ for j in izveletie_jautajumi:
         punkti += 1
 
 print(f"\n{vards}, tu ieguvi {punkti} no 5 punktiem!")
+saglaba(vards, punkti)
+paradi_top()

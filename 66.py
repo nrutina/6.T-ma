@@ -3,7 +3,15 @@ import random
 from highscore_66 import saglaba, paradi_top
 
 def ielade_jautajumus(fails="66_jautajumi.json"):
-    return json.load(open(fails, encoding="utf-8"))
+    try:
+        with open(fails, encoding="utf-8") as f:
+            return json.load(f)
+    except FileNotFoundError:
+        print(f"Kļūda: Fails '{fails}' netika atrasts.")
+        return []
+    except json.JSONDecodeError:
+        print(f"Kļūda: Failā '{fails}' ir nepareizs JSON formāts.")
+        return []
 
 
 jautajumi = ielade_jautajumus()
